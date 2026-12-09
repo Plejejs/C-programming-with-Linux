@@ -48,6 +48,8 @@ static void cmd_whoami(void)
         for (it = ifs; it; it = it->ifa_next) {
             if (!it->ifa_addr || (it->ifa_flags & IFF_LOOPBACK))
                 continue;
+            if (!(it->ifa_flags & IFF_RUNNING))
+                continue;   // not connected
             if (!strncmp(it->ifa_name, "docker", 6) || !strncmp(it->ifa_name, "br-", 3))
                 continue;
 
